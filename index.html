@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HeartGold">
+<meta name="theme-color" content="#F2F2F7">
+<title>Guia HeartGold</title>
+<style>
+:root{
+  --bg:#F2F2F7;
+  --bg-elevated:#FFFFFF;
+  --bg-grouped:#FFFFFF;
+  --label:#1C1C1E;
+  --label-2:#3C3C43;
+  --label-3:#8E8E93;
+  --separator:rgba(60,60,67,0.18);
+  --fill:rgba(120,120,128,0.12);
+  --fill-2:rgba(120,120,128,0.08);
+  --tint:#C0392B;            /* vermelho HeartGold, sólido, sem degradê */
+  --tint-soft:rgba(192,57,43,0.10);
+  --gold:#B8860B;
+  --warn-bg:#FFF4E5;
+  --warn-border:#FF9500;
+  --warn-label:#8a4b00;
+  --tip-bg:#EAF5FF;
+  --tip-border:#0A84FF;
+  --tip-label:#0a527f;
+  --hm-bg:#EEFBF0;
+  --hm-border:#34C759;
+  --hm-label:#1c6b32;
+  --radius:14px;
+  --radius-lg:20px;
+  --safe-top:env(safe-area-inset-top);
+  --safe-bottom:env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000;
+    --bg-elevated:#1C1C1E;
+    --bg-grouped:#1C1C1E;
+    --label:#FFFFFF;
+    --label-2:#EBEBF5;
+    --label-3:#8E8E93;
+    --separator:rgba(84,84,88,0.55);
+    --fill:rgba(120,120,128,0.24);
+    --fill-2:rgba(120,120,128,0.16);
+    --tint:#FF6B5C;
+    --tint-soft:rgba(255,107,92,0.14);
+    --gold:#E0B84C;
+    --warn-bg:#2e2310;
+    --warn-border:#FF9F0A;
+    --warn-label:#FFD79A;
+    --tip-bg:#0e2238;
+    --tip-border:#0A84FF;
+    --tip-label:#9ecbff;
+    --hm-bg:#0f2a17;
+    --hm-border:#30D158;
+    --hm-label:#9ce8af;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--label);
+  -webkit-font-smoothing:antialiased;
+  font-size:17px;
+  line-height:1.45;
+  padding-bottom:calc(84px + var(--safe-bottom));
+}
+.hidden{display:none !important;}
+
+/* ===== Top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  padding:calc(var(--safe-top) + 8px) 20px 8px;
+  background:color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:0.5px solid var(--separator);
+}
+.topbar h1{
+  margin:0;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+.topbar .sub{
+  margin:2px 0 0;
+  font-size:13px;
+  color:var(--label-3);
+  font-weight:500;
+}
+.progress-wrap{margin-top:12px;}
+.progress-track{
+  height:8px;border-radius:99px;background:var(--fill);overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--tint);width:0%;
+  transition:width .35s cubic-bezier(.2,.7,.2,1);border-radius:99px;
+}
+.progress-meta{
+  display:flex;justify-content:space-between;margin-top:6px;
+  font-size:12px;color:var(--label-3);font-weight:600;
+}
+
+/* ===== Content ===== */
+main{padding:8px 16px 0;max-width:680px;margin:0 auto;}
+
+.chapter{
+  background:var(--bg-grouped);
+  border-radius:var(--radius-lg);
+  margin:16px 0;
+  overflow:hidden;
+  box-shadow:0 1px 0 rgba(0,0,0,0.02);
+}
+.chapter-head{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;
+  cursor:pointer;
+  user-select:none;
+}
+.chapter-num{
+  flex:none;
+  width:34px;height:34px;border-radius:10px;
+  background:var(--tint-soft);color:var(--tint);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;
+}
+.chapter-num.done{background:var(--tint);color:#fff;}
+.chapter-titles{flex:1;min-width:0;}
+.chapter-titles .t{font-weight:700;font-size:17px;letter-spacing:-0.01em;}
+.chapter-titles .loc{font-size:13px;color:var(--label-3);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chapter-count{font-size:13px;color:var(--label-3);font-weight:600;margin-right:4px;}
+.chev{flex:none;color:var(--label-3);transition:transform .25s;font-size:14px;}
+.chapter.open .chev{transform:rotate(90deg);}
+
+.chapter-body{
+  display:none;
+  padding:0 18px 8px;
+  border-top:0.5px solid var(--separator);
+}
+.chapter.open .chapter-body{display:block;}
+
+.gym-banner{
+  display:flex;align-items:center;gap:10px;
+  background:var(--gold);color:#fff;
+  font-weight:700;font-size:14px;
+  padding:10px 14px;border-radius:12px;
+  margin:14px 0 4px;
+}
+.gym-banner.elite{background:var(--tint);}
+
+/* steps */
+.step{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:13px 0;
+  border-bottom:0.5px solid var(--separator);
+}
+.step:last-child{border-bottom:none;}
+.check{
+  flex:none;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--label-3);
+  margin-top:1px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .18s;
+}
+.check.checked{background:var(--tint);border-color:var(--tint);}
+.check.checked::after{content:"";width:7px;height:12px;border:solid #fff;
+  border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);}
+.step-text{flex:1;min-width:0;}
+.step.checked .step-main{color:var(--label-3);text-decoration:line-through;text-decoration-color:var(--label-3);}
+.step-main{font-size:16px;}
+
+/* callouts */
+.callout{
+  border-radius:12px;padding:11px 13px 11px 14px;
+  margin:9px 0;font-size:14.5px;line-height:1.4;
+  border-left:4px solid;
+}
+.callout . co-tag{font-weight:800;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;display:block;margin-bottom:3px;}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-border);}
+.callout.warn .co-tag{color:var(--warn-label);}
+.callout.tip{background:var(--tip-bg);border-color:var(--tip-border);}
+.callout.tip .co-tag{color:var(--tip-label);}
+.callout.hm{background:var(--hm-bg);border-color:var(--hm-border);}
+.callout.hm .co-tag{color:var(--hm-label);}
+
+/* expandable detail */
+.detail{margin:6px 0 2px;}
+.detail summary{
+  list-style:none;cursor:pointer;
+  font-size:13.5px;font-weight:600;color:var(--tint);
+  padding:6px 0;display:flex;align-items:center;gap:5px;
+}
+.detail summary::-webkit-details-marker{display:none;}
+.detail summary::before{content:"›";font-size:17px;transition:transform .2s;display:inline-block;}
+.detail[open] summary::before{transform:rotate(90deg);}
+.detail .detail-content{
+  font-size:14.5px;color:var(--label-2);line-height:1.5;
+  padding:4px 0 8px;
+}
+.detail .detail-content ul{margin:4px 0;padding-left:18px;}
+.detail .detail-content li{margin:3px 0;}
+.kbd{background:var(--fill);border-radius:6px;padding:1px 6px;font-size:13px;font-weight:600;}
+
+/* leader table */
+.lt{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px;}
+.lt th{text-align:left;color:var(--label-3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;font-weight:700;}
+.lt td{padding:6px;border-top:0.5px solid var(--separator);vertical-align:top;}
+.lt td.lv{color:var(--label-3);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.badge-type{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;color:#fff;}
+
+/* ===== Tabs / bottom bar ===== */
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;
+  display:flex;justify-content:space-around;
+  padding:8px 8px calc(8px + var(--safe-bottom));
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-top:0.5px solid var(--separator);
+}
+.tab{
+  flex:1;border:none;background:none;color:var(--label-3);
+  font-family:inherit;font-size:10px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:4px;
+}
+.tab .ic{font-size:21px;line-height:1;}
+.tab.active{color:var(--tint);}
+
+/* views */
+.view{display:none;}
+.view.active{display:block;}
+
+/* reference cards */
+.ref-card{
+  background:var(--bg-grouped);border-radius:var(--radius);
+  padding:14px 16px;margin:12px 0;
+}
+.ref-card h3{margin:0 0 8px;font-size:16px;font-weight:700;letter-spacing:-0.01em;}
+.ref-card p{margin:5px 0;font-size:14.5px;color:var(--label-2);}
+.ref-card .small{font-size:13px;color:var(--label-3);}
+
+.section-label{
+  font-size:13px;font-weight:600;color:var(--label-3);
+  text-transform:uppercase;letter-spacing:0.04em;
+  margin:22px 4px 6px;
+}
+
+/* reset button */
+.btn-reset{
+  width:100%;background:var(--bg-grouped);color:#FF3B30;
+  border:none;border-radius:var(--radius);padding:15px;
+  font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;margin:8px 0;
+}
+.btn-jump{
+  width:100%;background:var(--tint);color:#fff;border:none;
+  border-radius:var(--radius);padding:15px;font-family:inherit;
+  font-size:16px;font-weight:700;cursor:pointer;margin:8px 0;
+}
+
+.empty-hint{text-align:center;color:var(--label-3);font-size:14px;padding:30px 20px;}
+
+.install-banner{
+  background:var(--tint-soft);border:1px solid var(--tint);
+  border-radius:var(--radius);padding:13px 15px;margin:14px 0;
+  font-size:14px;color:var(--label-2);
+}
+.install-banner b{color:var(--tint);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1 id="topTitle">Guia HeartGold</h1>
+  <p class="sub" id="topSub">Toque numa etapa para marcar como concluída</p>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-meta"><span id="pcount">0 de 0</span><span id="ppct">0%</span></div>
+  </div>
+</div>
+
+<main>
+  <!-- GUIA -->
+  <div class="view active" id="view-guide">
+    <button class="btn-jump" id="jumpBtn">Continuar de onde parei ↓</button>
+    <div id="chapters"></div>
+  </div>
+
+  <!-- REFERÊNCIA -->
+  <div class="view" id="view-ref"></div>
+
+  <!-- AJUSTES -->
+  <div class="view" id="view-settings">
+    <div class="section-label">Instalar no iPhone</div>
+    <div class="install-banner">
+      Este guia funciona offline depois de instalado. Abra no <b>Safari</b>, toque em
+      <b>Compartilhar</b> (quadrado com seta) → <b>Adicionar à Tela de Início</b> →
+      confirme <b>Abrir como Web App</b> ligado → <b>Adicionar</b>. O ícone aparece como app
+      e seu progresso fica salvo neste aparelho.
+    </div>
+    <div class="section-label">Progresso</div>
+    <div class="ref-card">
+      <p id="settings-progress-text">—</p>
+      <p class="small">Seu progresso é salvo automaticamente neste dispositivo. Não é enviado para lugar nenhum.</p>
+    </div>
+    <button class="btn-reset" id="resetBtn">Apagar todo o progresso</button>
+  </div>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="guide"><span class="ic">▦</span>Guia</button>
+  <button class="tab" data-view="ref"><span class="ic">◈</span>Referência</button>
+  <button class="tab" data-view="settings"><span class="ic">⚙</span>Ajustes</button>
+</nav>
+
+<script>
+/* =========================================================
+   DADOS DO GUIA — Pokémon HeartGold
+   Estrutura baseada no walkthrough de Johto + Kanto + pós-jogo.
+   Tipos de bloco:
+     {s:"texto"}                         -> etapa marcável
+     {warn:"texto"}                      -> alerta crucial (laranja)
+     {tip:"texto"}                       -> dica (azul)
+     {hm:"texto"}                        -> HM/move importante (verde)
+     {gym:"texto"} / {elite:"texto"}     -> faixa de ginásio/Elite
+     {d:["título", "html do detalhe"]}   -> bloco expansível (segundo plano)
+   ========================================================= */
+const GUIDE = [
+ {
+  loc:"Vila Folha Nova · Rota 29 · Vila Cerejóis",
+  blocks:[
+   {s:"Escolha seu inicial com o Prof. Elm: Chikorita (Planta), Cyndaquil (Fogo) ou Totodile (Água)."},
+   {tip:"Cyndaquil é o mais fácil para os primeiros ginásios (vence Bugorro e Bichofré). Totodile é o mais forte no geral. Chikorita é o mais difícil no início."},
+   {s:"Fale com o vizinho (seu rival) — ele observa sua casa e revela o nome depois."},
+   {s:"Vá pela Rota 29 até Vila Cerejóis. Pegue Pokémon selvagens para formar uma equipe inicial."},
+   {tip:"Capture um Pidgey/Sentret e um Pokémon de tipo extra cedo. Variedade de tipos resolve quase tudo no começo."},
+   {s:"Em Cerejóis, um guia ensina o básico e te dá um par de Botas de Corrida e o Mapa da cidade."},
+   {d:["Detalhes opcionais desta área","<ul><li>O guia em Cerejóis dá um tour gratuito e entrega uma <b>Map Card</b> para o Pokégear.</li><li>Há um Berry Tree perto da saída — vale revisitar para colher frutas.</li><li>Pokémon noturnos diferem dos diurnos: o relógio do jogo importa para capturas.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Rota 30 · Casa do Sr. Pokémon · Laboratório do Elm",
+  blocks:[
+   {s:"Suba a Rota 30/31 até a casa do Sr. Pokémon. Ele te dá o Ovo Misterioso (vira Togepi)."},
+   {s:"O Prof. Oak aparece e te dá a Pokédex."},
+   {warn:"Ao voltar para o laboratório do Elm, seu rival rouba um inicial e te enfrenta na Rota 30. Cure-se antes de sair da casa do Sr. Pokémon."},
+   {s:"Derrote o rival (ele usa o inicial fraco contra o seu)."},
+   {s:"No laboratório, o policial confirma o rival. O Elm registra você e te dá 5 Poké Bolas."},
+   {tip:"Pegue as Poké Bolas e capture o quanto puder antes de seguir para Cidade Violeta."},
+   {d:["Sobre o Ovo / Togepi","<ul><li>O ovo choca após ~vários passos. Togepi evolui por <b>amizade</b>, então mantenha-o na equipe e use bastante.</li><li>Togekiss (evolução final via Shiny Stone) é um ótimo Pokémon de combate tardio.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Rota 31 · Cidade Violeta · Torre Broto",
+  blocks:[
+   {s:"Siga pela Rota 31 até Cidade Violeta."},
+   {s:"Visite a Torre Broto: enfrente os monges (muitos Bellsprout) e pegue o TM Hipnose no topo."},
+   {warn:"Os Bellsprout da torre usam Drenar Folha e Engodo. Leve algo que não seja fraco a Planta (Fogo/Voador) ou que tenha muito PS."},
+   {s:"O Ancião no topo te dá o TM70 (Flash) depois do rival, que também aparece aqui."},
+   {gym:"Ginásio de Violeta — Falkner (tipo Voador)"},
+   {s:"Derrote Falkner para ganhar a Insígnia Zéfiro e o TM Vendaval."},
+   {warn:"O Pidgeotto de Falkner usa Tornado, que confunde. Pokémon de tipo Elétrico ou Pedra (Geodude da Rota 46/Mt. Mortar) destroem este ginásio."},
+   {leader:{name:"Falkner",type:"Voador",color:"#A98FF3",rows:[["Pidgey","Lv 7"],["Pidgeotto","Lv 9"]]}},
+   {s:"Após o ginásio, o Elm liga: vá ajudar com algo em Azálea (entrega de item / Egg Move plot)."},
+   {hm:"Garanta um Pokémon que possa aprender Corte mais à frente — será obrigatório na Floresta Ilex."},
+   {d:["Ruínas de Alph (pode visitar agora)","<ul><li>Logo após Violeta, na Rota 32, ficam as <b>Ruínas de Alph</b> com puzzles de Unown.</li><li>Resolver os quebra-cabeças desbloqueia câmaras e libera os Unown (um por letra). Opcional, mas dá itens.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Rota 32 · Caverna União · Rota 33",
+  blocks:[
+   {s:"Desça pela Rota 32 rumo ao sul. Um homem te dá uma Vara de Pesca Velha."},
+   {tip:"Há um Pokémon Center no meio da Rota 32 — bom ponto de cura antes da Caverna União."},
+   {s:"Atravesse a Caverna União até a Rota 33 e chegue a Vila Azálea."},
+   {warn:"Equipe-se com poções e antídotos: treinadores e venenosos (Zubat, Geodude) aparecem bastante na caverna."},
+   {d:["Itens da Caverna União","<ul><li>Há um <b>X Attack</b>, <b>Great Ball</b> e <b>Potion</b> espalhados; com Surfe (mais tarde) acessa áreas extras.</li><li>Lugar bom para pegar Onix e Geodude.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Vila Azálea · Poço Slowpoke · Ginásio · Floresta Ilex",
+  blocks:[
+   {warn:"A Equipe Rocket tomou o Poço Slowpoke e está cortando caudas de Slowpoke. Você precisa expulsá-los para o ginásio abrir."},
+   {s:"Entre no Poço Slowpoke e derrote os membros da Rocket até chegar ao Executivo Proton."},
+   {s:"Derrote Proton. Os Slowpoke são libertados e Kurt te ajuda."},
+   {tip:"Kurt fabrica Poké Bolas especiais com Apricorns que você coleta nas árvores. Vale começar a juntar Apricorns."},
+   {gym:"Ginásio de Azálea — Bugsy (tipo Inseto)"},
+   {s:"Derrote Bugsy para ganhar a Insígnia Colméia e o TM Tesoura X."},
+   {warn:"O Scyther de Bugsy é forte; ataques de Fogo, Voador ou Pedra resolvem rápido."},
+   {leader:{name:"Bugsy",type:"Inseto",color:"#A6B91A",rows:[["Metapod","Lv 14"],["Kakuna","Lv 14"],["Scyther","Lv 16"]]}},
+   {s:"O rival te enfrenta na saída para a Floresta Ilex."},
+   {hm:"Pegue o HM01 (Corte): na Floresta Ilex, devolva o Farfetch'd ao homem; ele te dá Corte."},
+   {warn:"Você PRECISA de Corte para atravessar a Floresta Ilex e seguir a história. Ensine a um Pokémon da equipe."},
+   {s:"Atravesse a Floresta Ilex (use Corte) e siga pela Rota 34 rumo a Cidade Douradópolis."},
+   {d:["Santuário da Floresta Ilex (Celebi)","<ul><li>Há um pequeno santuário ligado ao evento de <b>Celebi</b> (via item GS Ball em distribuições especiais).</li><li>Na floresta também rola o quebra-cabeça do <b>Farfetch'd</b>: empurre-o pelos arbustos até o dono.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Cidade Douradópolis · Ginásio",
+  blocks:[
+   {s:"Explore Douradópolis: a maior cidade de Johto. Department Store, Game Corner, Salão de Beleza, Rádio."},
+   {tip:"No Department Store você compra TMs, itens de cura em massa e itens de evolução. Volte aqui sempre que tiver dinheiro."},
+   {s:"Pegue a bicicleta de graça na loja de bicicletas (o dono nunca volta para cobrar)."},
+   {s:"Resgate o Bike Shop / receba a Squirtbottle ou Sprayduck para o evento do Sudowoodo na Rota 36 (libera o caminho ao norte)."},
+   {gym:"Ginásio de Douradópolis — Whitney (tipo Normal)"},
+   {warn:"O Miltank de Whitney é um dos chefes mais difíceis do jogo: usa Rolar (dano crescente) + Soco Leite (cura). Tenha um Pokémon de tipo Lutador OU que possa paralisar/queimar/causar dano alto rápido."},
+   {tip:"Machop/Machoke (trocável em Douradópolis por um Drowzee), Geodude com Manguaço, ou um Pokémon com Atração funcionam muito bem contra o Miltank."},
+   {leader:{name:"Whitney",type:"Normal",color:"#A8A77A",rows:[["Clefairy","Lv 18"],["Miltank","Lv 20"]]}},
+   {s:"Após vencer, Whitney chora e só entrega a Insígnia Planície (e o TM Atração) depois que você sai e volta."},
+   {d:["Eventos extras de Douradópolis","<ul><li><b>Game Corner</b>: troca fichas por TMs e por Pokémon (ex.: Abra, Ekans/Sandshrew).</li><li><b>Radio Tower</b>: registre-se para receber o cartão de rádio do Pokégear.</li><li><b>Name Rater</b> e <b>Salão</b> ficam aqui.</li><li>O <b>Pokéathlon Dome</b> (Rota 35) abre nesta fase — minigames por pontos.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Rota 35 · Parque Nacional · Rotas 36–37",
+  blocks:[
+   {warn:"Na Rota 36, um Sudowoodo bloqueia o caminho ao norte. Use o Squirtbottle/Sprayduck nele para batalhar e capturá-lo/derrotá-lo, liberando a passagem."},
+   {s:"Atravesse o Parque Nacional (palco do Bug-Catching Contest às quintas/sábados/terças)."},
+   {s:"Siga pelas Rotas 36 e 37 até Cidade Ecruteak."},
+   {tip:"O Bug-Catching Contest dá itens bons (Sun Stone, Berries) e Pokémon raros como Pinsir/Scyther. Vale participar."},
+   {d:["Detalhes do Parque Nacional","<ul><li>Concurso só roda em dias específicos da semana — ajuste o relógio do DS se quiser.</li><li>Há TMs e itens escondidos nos arbustos.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Cidade Ecruteak · Torre Queimada · Ginásio",
+  blocks:[
+   {s:"Em Ecruteak, visite a Torre Queimada (Burned Tower)."},
+   {warn:"Na Torre Queimada você liberta os três cães lendários: Raikou, Entei e Suicune. Eles fogem — Raikou e Entei viram roamers; Suicune tem evento próprio mais tarde."},
+   {s:"O rival aparece na torre. Eusine (fã do Suicune) também surge na cidade."},
+   {gym:"Ginásio de Ecruteak — Morty (tipo Fantasma)"},
+   {warn:"Gengar/Gastly de Morty usam Hipnose + Sonho Devorador + Sombra Noturna. Tenha um Pokémon tipo Sombrio/Fantasma ou curas de sono. Pokémon Normais não atingem Fantasma com golpes normais."},
+   {leader:{name:"Morty",type:"Fantasma",color:"#735797",rows:[["Gastly","Lv 21"],["Haunter","Lv 21"],["Gengar","Lv 25"],["Haunter","Lv 23"]]}},
+   {s:"Ganhe a Insígnia Névoa e o TM Bola Sombria."},
+   {hm:"Em Ecruteak há acesso a treinos e ao Dance Theater (importante no pós-Suicune). Garanta Surfe em breve — vem em Cianwood."},
+   {d:["Tin Tower / Dance Theater","<ul><li>O <b>Bell/Tin Tower</b> ao norte está fechado até você obter o item certo no pós-jogo (evento Ho-Oh/Lugia).</li><li>O <b>Kimono Girls</b> aparecem no Dance Theater — peça-chave para o evento do Suicune e para acessar a torre lendária.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Cidade Olivina · Farol · Rotas 40–41",
+  blocks:[
+   {s:"Vá para Cidade Olivina (oeste de Ecruteak)."},
+   {warn:"O ginásio de Olivina está fechado: a líder Jasmine está cuidando de um Ampharos doente no topo do Farol."},
+   {s:"Suba o Farol de Olivina até Jasmine. Ela pede o remédio SecretPotion, vendido só em Cianwood."},
+   {hm:"Para chegar a Cianwood você precisa de SURFE. Pegue o HM03 (Surfe) — em HG/SS, é dado em Cianwood/perto do enredo; use a Vara e Surfe para cruzar a Rota 40/41."},
+   {s:"Surfe pelas Rotas 40 e 41 até Cidade Cianwood."},
+   {tip:"Na Rota 41 ficam as Whirl Islands (Lugia). Anote o local — você volta no pós-jogo/evento lendário."},
+   {d:["Como conseguir Surfe em HG/SS","<ul><li>Em HG/SS, o <b>HM Surfe</b> é obtido após receber a SecretPotion e o progresso da trama em Cianwood (a anciã/recompensa local).</li><li>Se faltar Surfe agora, avance a história em Cianwood primeiro e volte para cruzar a água.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Cidade Cianwood · Ginásio · Rota 42 · Mt. Mortar",
+  blocks:[
+   {s:"Em Cianwood, pegue a SecretPotion na farmácia para levar a Jasmine depois."},
+   {s:"Pegue o HM Surfe / a recompensa local (Pokémon presente da anciã)."},
+   {gym:"Ginásio de Cianwood — Chuck (tipo Lutador)"},
+   {warn:"Poliwrath e Primeape de Chuck batem muito forte fisicamente. Use tipo Voador, Psíquico ou Fada. O Primeape pode usar Foco de Energia."},
+   {leader:{name:"Chuck",type:"Lutador",color:"#C22E28",rows:[["Primeape","Lv 27"],["Poliwrath","Lv 30"]]}},
+   {s:"Ganhe a Insígnia Tempestade e o TM Foco Energia. A esposa de Chuck te dá o HM02 (Voar)."},
+   {hm:"HM02 VOAR: ensine a um Pokémon Voador. Voar permite teleporte rápido entre cidades visitadas — enorme economia de tempo."},
+   {s:"Volte a Olivina (de Voar ou Surfe), entregue a SecretPotion a Jasmine. O ginásio dela abre."},
+   {gym:"Ginásio de Olivina — Jasmine (tipo Aço)"},
+   {warn:"Os dois Magnemite + Steelix de Jasmine resistem a muita coisa. Use Fogo, Lutador ou Terra. Steelix tem defesa altíssima — golpes de Terra/Fogo especiais ajudam."},
+   {leader:{name:"Jasmine",type:"Aço",color:"#B7B7CE",rows:[["Magnemite","Lv 30"],["Magnemite","Lv 30"],["Steelix","Lv 35"]]}},
+   {s:"Ganhe a Insígnia Mineral e o TM Bomba de Lodo."},
+   {d:["Mt. Mortar (opcional, recomendado)","<ul><li>Na Rota 42, a <b>Mt. Mortar</b> esconde um <b>Tyrogue</b> e, no interior profundo, um treinador que dá itens.</li><li>Boa fonte de XP e de Pokémon de tipo Lutador/Pedra.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Vila Mogno · Rota 43 · Lago da Fúria · QG Rocket",
+  blocks:[
+   {s:"Vá para Vila Mogno (leste). Um vendedor trapaceiro vende 'cascas milagrosas' — o ginásio está fechado por enquanto."},
+   {warn:"No Lago da Fúria (Rota 43, ao norte) há um Gyarados VERMELHO (shiny) lvl 30 furioso. A Equipe Rocket está usando ondas de rádio para enfurecer os Magikarp."},
+   {tip:"O Gyarados Vermelho é shiny garantido — salve o jogo antes e capture-o! Ele segura um Red Scale, trocável pelo Sino Anão (Bell)."},
+   {s:"Após o Gyarados, Lance (do Elite Four) aparece e pede sua ajuda para invadir o QG da Rocket sob Vila Mogno."},
+   {s:"Invada o QG Rocket de Mogno: derrote membros, resolva as senhas e desligue os transmissores de rádio."},
+   {warn:"Há um trio de transmissores Geodude/Voltorb/Koffing disfarçados de itens — derrote-os para avançar. As senhas vêm de dois Rockets específicos (anote os diálogos)."},
+   {s:"Derrote o Executivo Ariana (e Petrel/Proton) no fundo do QG."},
+   {s:"Com o rádio desligado, o ginásio de Mogno abre."},
+   {gym:"Ginásio de Mogno — Pryce (tipo Gelo)"},
+   {warn:"Piloswine/Dewgong de Pryce usam Nevasca e curam. Use Fogo, Lutador, Pedra ou Aço. Cuidado com congelamento."},
+   {leader:{name:"Pryce",type:"Gelo",color:"#96D9D6",rows:[["Seel","Lv 30"],["Dewgong","Lv 32"],["Piloswine","Lv 34"]]}},
+   {s:"Ganhe a Insígnia Geleira e o TM Granizo."},
+   {d:["Recompensas do QG Rocket","<ul><li>Há vários itens no QG: <b>Protein</b>, <b>TMs</b> e a <b>card key</b> para portas.</li><li>Depois de limpo, dá para revisitar para pegar itens que ficaram para trás.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Torre de Rádio (Douradópolis) · Túnel · Rota 44 · Caminho do Gelo",
+  blocks:[
+   {warn:"A Equipe Rocket tomou a Torre de Rádio de Douradópolis! Volte lá (Voar) para libertá-la."},
+   {s:"Pegue o Disfarce de Rocket no Tunnel/Underground Path (de um Rocket) para entrar na torre disfarçado."},
+   {warn:"No Underground (Goldenrod Tunnel) você precisa derrotar o Rocket certo para conseguir a senha/uniforme e pegar a chave do diretor."},
+   {s:"Suba a Torre de Rádio, derrote os executivos (Petrel disfarçado do diretor) e enfrente o chefão Giovanni? Não — em Johto o líder é a Executiva Ariana de novo; resgate o verdadeiro diretor."},
+   {s:"Liberte o diretor, pegue a Clear Bell / Rainbow Wing (item lendário do Ho-Oh) como recompensa."},
+   {tip:"A Clear Bell (HeartGold) liga o evento do Ho-Oh na Torre Tin (Bell Tower). Guarde-a."},
+   {s:"Com Johto livre da Rocket, siga pela Rota 44 até o Caminho do Gelo (Ice Path)."},
+   {hm:"O Caminho do Gelo exige FORÇA (HM Strength) para empurrar pedras e RUNS no gelo. Tenha Força e Surfe prontos."},
+   {warn:"Os puzzles de gelo deslizante do Ice Path travam muita gente: planeje as pedras de Força antes de deslizar. Pegue o HM07 (Cachoeira) lá dentro."},
+   {hm:"HM07 CACHOEIRA fica no Caminho do Gelo — necessário para subir cachoeiras (Dragon's Den e outras)."},
+   {d:["Itens do Caminho do Gelo","<ul><li>Tem <b>HM Waterfall</b>, <b>PP Up</b> e pedras de evolução.</li><li>Capture Pokémon de Gelo aqui (Swinub, Delibird, Sneasel à noite).</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Cidade Blackthorn · Ginásio · Antro do Dragão",
+  blocks:[
+   {s:"Saia do Caminho do Gelo em Cidade Blackthorn, lar dos treinadores de Dragão."},
+   {gym:"Ginásio de Blackthorn — Clair (tipo Dragão) — 8º ginásio"},
+   {warn:"O Kingdra de Clair (Água/Dragão) não tem fraqueza dupla óbvia; Gelo e Dragão funcionam. Os Dragonair usam Manto de Neblina/atire Gelo. Tenha golpes de Gelo fortes."},
+   {leader:{name:"Clair",type:"Dragão",color:"#6F35FC",rows:[["Dragonair","Lv 37"],["Dragonair","Lv 37"],["Dragonair","Lv 37"],["Kingdra","Lv 40"]]}},
+   {warn:"Clair NÃO entrega a insígnia após perder! Ela manda você ao Antro do Dragão (Dragon's Den) fazer um teste."},
+   {s:"Vá ao Antro do Dragão (use Cachoeira/Surfe), responda ao questionário do ancião e pegue o Dratini com Surfe Esguicho (Extremespeed-egg move)."},
+   {s:"Volte e receba a Insígnia Crescente e o TM Pulso Dragão. Agora você tem as 8 insígnias de Johto."},
+   {tip:"O Dratini do Antro do Dragão vem com Extremespeed (golpe ovo raro). Vale guardar — evolui em Dragonite, excelente no fim do jogo."},
+   {d:["Antro do Dragão — respostas do teste","<ul><li>As respostas 'certas' do ancião favorecem cuidar bem dos Pokémon (respostas equilibradas/positivas).</li><li>Independentemente da nota, você recebe o Dratini e a insígnia.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Rumo à Liga · Rotas 27/26 · Estrada da Vitória",
+  blocks:[
+   {warn:"Antes da Liga, o Prof. Elm liga sobre o Caminho da Vitória. Passe por Vila Folha Nova → Rota 27 (ao leste de Kanto) usando Surfe."},
+   {s:"Atravesse a Rota 27 e a Rota 26 rumo à Estrada da Vitória (Victory Road)."},
+   {s:"Suba a Estrada da Vitória (Força, Cachoeira e Surfe podem ser exigidos)."},
+   {warn:"O rival te enfrenta no topo da Estrada da Vitória, antes do Platô Índigo. Cure-se e salve antes."},
+   {tip:"Leve muitos Restauradores, Revives e Full Heals para a Liga. Tenha cobertura para Veneno, Voador, Sombrio, Lutador, Fantasma e Dragão."},
+   {hm:"Confirme que sua equipe (ou um HM-slave) cobre Surfe, Força, Cachoeira para a Estrada da Vitória."},
+   {d:["Itens da Estrada da Vitória","<ul><li>Há <b>Full Heal</b>, <b>Max Revive</b>, <b>TMs</b> e pedras escondidas pelo caminho.</li><li>Bom local para subir de nível antes da Liga (treinadores fortes).</li></ul>"]}
+  ]
+ },
+ {
+  loc:"Platô Índigo · Elite Four · Campeão",
+  blocks:[
+   {elite:"Elite Four — Platô Índigo"},
+   {s:"Will (Psíquico): Xatu, Jynx, Slowbro, Exeggutor. Use Sombrio, Inseto, Fantasma."},
+   {s:"Koga (Veneno): Venomoth, Forretress, Crobat, Muk, Ariados. Use Psíquico, Terra, Fogo."},
+   {s:"Bruno (Lutador): Hitmontop, Hitmonchan, Hitmonlee, Onix, Machamp. Use Psíquico, Voador, Fada."},
+   {s:"Karen (Sombrio): Umbreon, Vileplume, Gengar, Murkrow, Houndoom. Use Lutador, Inseto, Fada."},
+   {elite:"Campeão — Lance (tipo Dragão)"},
+   {warn:"Lance é o campeão (não Clair). Equipe: Gyarados, Charizard, Aerodactyl e TRÊS Dragonite (um nível ~50). Golpes de Gelo e Dragão são essenciais; cuidado com Hiper Raio e Trovão dos Dragonite."},
+   {leader:{name:"Lance (Campeão)",type:"Dragão",color:"#6F35FC",rows:[["Gyarados","Lv 44"],["Dragonite","Lv 47"],["Dragonite","Lv 47"],["Charizard","Lv 46"],["Aerodactyl","Lv 46"],["Dragonite","Lv 50"]]}},
+   {tip:"Um Pokémon Gelo/Elétrico com bons golpes de Gelo (ex.: Lapras, Piloswine, Weavile) derruba os Dragonite. Salve antes de cada membro se puder."},
+   {s:"Vença Lance e seja registrado no Hall da Fama. Créditos rolam — começa o pós-jogo em Kanto."},
+   {d:["O que muda após o Hall da Fama","<ul><li>O <b>S.S. Aqua</b> em Olivina passa a levar você a <b>Vermilion (Kanto)</b> às quartas e domingos.</li><li>Os roamers (Raikou/Entei) continuam vagando por Johto.</li><li>Prepare-se para 8 novos ginásios em Kanto.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"PÓS-JOGO · Kanto · 8 novos ginásios",
+  blocks:[
+   {tip:"Daqui em diante o jogo abre Kanto inteira. A ordem abaixo é uma sugestão eficiente; você pode variar."},
+   {s:"Pegue o S.S. Aqua (Olivina, quarta/domingo) até Vermilion City."},
+   {gym:"Vermilion — Lt. Surge (Elétrico). Use Terra."},
+   {gym:"Saffron — Sabrina (Psíquico). Use Sombrio/Fantasma/Inseto."},
+   {gym:"Cerulean — Misty (Água). Use Planta/Elétrico."},
+   {gym:"Celadon — Erika (Planta). Use Fogo/Voador/Gelo/Inseto."},
+   {gym:"Fuchsia — Janine (Veneno). Use Psíquico/Terra."},
+   {gym:"Pewter — Brock (Pedra). Use Água/Planta/Lutador."},
+   {gym:"Cinnabar/Seafoam — Blaine (Fogo). Use Água/Pedra/Terra."},
+   {gym:"Viridian — Blue (líder final de Kanto, equipe mista). Cobertura ampla."},
+   {warn:"Vários caminhos de Kanto exigem itens da trama: a Power Plant tem o problema da Machine Part roubada (resolve em Cerulean/Rota 24-25). O Snorlax dorme bloqueando a Rota 11/12 — acorde-o com a Radio Card (Pokéflute channel)."},
+   {hm:"HM Rock Smash (Manguaço) e Whirlpool (Redemoinho) aparecem em Kanto e são úteis/obrigatórios em alguns trechos."},
+   {d:["Eventos de Kanto detalhados","<ul><li><b>Power Plant</b>: peça desativada → ladrão na Cerulean Gym → recupere a peça.</li><li><b>Snorlax</b>: registre o canal certo no Rádio (Pokéflute) e bata/capture o Snorlax.</li><li><b>Cerulean Cave</b> reabre depois de tudo: lar do <b>Mewtwo</b>.</li><li>O <b>Pokéflute</b>/canal de rádio acorda os Snorlax.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"PÓS-JOGO · Mt. Silver · Red",
+  blocks:[
+   {warn:"Após os 16 ginásios, fale com o Prof. Oak em Pallet para liberar a Mt. Silver (a partir de Viridian/Rota 28)."},
+   {s:"Suba a Mt. Silver — caverna longa que exige Surfe, Força, Cachoeira, Manguaço e Flash."},
+   {elite:"Batalha secreta — RED (o treinador mais forte do jogo)"},
+   {warn:"Red usa Pikachu Lv 88, Lapras, Snorlax, Venusaur, Charizard e Blastoise (todos lvl ~80-88). É o ápice do jogo — leve uma equipe Lv 70+ com curas em massa."},
+   {leader:{name:"Red",type:"Vário",color:"#C0392B",rows:[["Pikachu","Lv 88"],["Espeon","Lv 75"],["Snorlax","Lv 82"],["Venusaur","Lv 80"],["Charizard","Lv 80"],["Blastoise","Lv 80"]]}},
+   {s:"Derrote Red para concluir o desafio máximo do jogo."},
+   {d:["Dicas para enfrentar o Red","<ul><li>O Pikachu Lv 88 segura <b>Light Ball</b> (dobra ataque) e é muito perigoso — Terra/Elétrico-imune ajuda.</li><li>Tenha cobertura para Água, Planta, Fogo e Normal ao mesmo tempo.</li><li>Salve antes; não há cura no caminho de volta.</li></ul>"]}
+  ]
+ },
+ {
+  loc:"PÓS-JOGO · Lendários, Suicune, Zona Safári, Frontier",
+  blocks:[
+   {tip:"O endgame de HG/SS tem muito conteúdo opcional. Marque conforme for completando."},
+   {s:"Ho-Oh (HeartGold): com a Clear Bell, vá à Bell/Tin Tower (via Dance Theater de Ecruteak) e capture Ho-Oh."},
+   {s:"Lugia: nas Whirl Islands (Rota 41), acessível com Surfe/Whirlpool — capture Lugia."},
+   {s:"Suicune: complete o evento de Eusine/Kimono Girls; Suicune fica capturável após confrontos por Johto."},
+   {s:"Zona Safári (oeste, após a Cliff Edge Gate / Rota 47-48): personalizável, abriga muitos Pokémon raros."},
+   {s:"Battle Frontier (Frontier Access, perto de Olivina): cinco instalações de batalha pós-Liga para o desafio competitivo."},
+   {warn:"Para capturar lendários, leve muitas Ultra Balls e um Pokémon com golpes de status (Sono/Paralisia) e PS alto para aguentar. Salve antes de cada encontro."},
+   {d:["Roamers e outros lendários","<ul><li><b>Raikou e Entei</b> vagam por Johto após a Torre Queimada — use um Pokémon que cause Sono e cheque o mapa do Pokégear.</li><li><b>Mewtwo</b>: na Cerulean Cave, após o pós-jogo de Kanto.</li><li><b>Aves lendárias</b> (Articuno/Zapdos/Moltres) aparecem em locais de Kanto após eventos.</li><li><b>Embedded Tower</b> (Arceus event), <b>Spiky-eared Pichu</b> (evento Pikachu-colored) e outros eventos via item especial.</li></ul>"]}
+  ]
+ }
+];
+
+/* ===== REFERÊNCIA (conteúdo de consulta rápida) ===== */
+const REFERENCE = `
+<div class="section-label">Ordem das insígnias — Johto</div>
+<div class="ref-card">
+<p><b>1. Zéfiro</b> — Falkner (Voador) · Violeta</p>
+<p><b>2. Colméia</b> — Bugsy (Inseto) · Azálea</p>
+<p><b>3. Planície</b> — Whitney (Normal) · Douradópolis</p>
+<p><b>4. Névoa</b> — Morty (Fantasma) · Ecruteak</p>
+<p><b>5. Tempestade</b> — Chuck (Lutador) · Cianwood</p>
+<p><b>6. Mineral</b> — Jasmine (Aço) · Olivina</p>
+<p><b>7. Geleira</b> — Pryce (Gelo) · Mogno</p>
+<p><b>8. Crescente</b> — Clair (Dragão) · Blackthorn</p>
+</div>
+
+<div class="section-label">Ordem sugerida — Kanto (pós-jogo)</div>
+<div class="ref-card">
+<p>Surge (Elétrico) · Sabrina (Psíquico) · Misty (Água) · Erika (Planta) · Janine (Veneno) · Brock (Pedra) · Blaine (Fogo) · Blue (Misto)</p>
+<p class="small">A ordem é flexível; Kanto não trava por sequência rígida.</p>
+</div>
+
+<div class="section-label">HMs — onde conseguir</div>
+<div class="ref-card">
+<p><b>HM01 Corte</b> — Floresta Ilex (devolva o Farfetch'd)</p>
+<p><b>HM02 Voar</b> — esposa de Chuck, em Cianwood</p>
+<p><b>HM03 Surfe</b> — recompensa da trama em Cianwood</p>
+<p><b>HM04 Força</b> — necessário no Caminho do Gelo</p>
+<p><b>HM05 Flash</b> / Whirlpool / Rock Smash — pelo enredo</p>
+<p><b>HM06 Manguaço (Rock Smash)</b> — Kanto/cavernas</p>
+<p><b>HM07 Cachoeira</b> — dentro do Caminho do Gelo</p>
+<p><b>HM08 Redemoinho (Whirlpool)</b> — pós-jogo / Whirl Islands</p>
+</div>
+
+<div class="section-label">Chefes mais difíceis (atenção)</div>
+<div class="ref-card">
+<p><b>Whitney / Miltank</b> — leve Lutador ou status (paralisia/atração).</p>
+<p><b>Morty / Gengar</b> — Sombrio + curas de sono.</p>
+<p><b>Clair / Kingdra</b> — golpes de Gelo fortes.</p>
+<p><b>Lance (Campeão)</b> — Gelo contra os Dragonite.</p>
+<p><b>Red (Mt. Silver)</b> — equipe Lv 70+ e cobertura total.</p>
+</div>
+
+<div class="section-label">Eventos que NÃO pode perder</div>
+<div class="ref-card">
+<p><b>Gyarados Vermelho</b> (shiny) — Lago da Fúria. Salve e capture.</p>
+<p><b>Ovo / Togepi</b> — do Sr. Pokémon, evolui por amizade.</p>
+<p><b>Dratini c/ Extremespeed</b> — Antro do Dragão.</p>
+<p><b>Cães lendários</b> — soltos na Torre Queimada (roamers).</p>
+<p><b>Ho-Oh</b> — Tin/Bell Tower com a Clear Bell (HeartGold).</p>
+</div>
+
+<div class="section-label">Tabela de tipos — atalho</div>
+<div class="ref-card">
+<p class="small">Fogo &gt; Planta/Gelo/Inseto/Aço · Água &gt; Fogo/Pedra/Terra · Planta &gt; Água/Pedra/Terra · Elétrico &gt; Água/Voador · Gelo &gt; Planta/Terra/Voador/Dragão · Lutador &gt; Normal/Pedra/Aço/Gelo/Sombrio · Terra &gt; Fogo/Elétrico/Pedra/Veneno/Aço · Voador &gt; Planta/Lutador/Inseto · Psíquico &gt; Lutador/Veneno · Sombrio &gt; Psíquico/Fantasma · Fantasma &gt; Psíquico/Fantasma · Dragão &gt; Dragão · Aço &gt; Gelo/Pedra/Fada · Fada &gt; Lutador/Dragão/Sombrio</p>
+</div>
+`;
+
+/* =========================================================
+   PROGRESSO + RENDER
+   ========================================================= */
+const STORE_KEY = "hgss_progress_v1";
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(STORE_KEY)||"{}"); }catch(e){ state={}; }
+
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+function stepId(ci, bi){ return `c${ci}_b${bi}`; }
+
+const typeBadge = (name,color)=>`<span class="badge-type" style="background:${color}">${name}</span>`;
+
+function leaderTable(l){
+  let rows = l.rows.map(r=>`<tr><td>${r[0]}</td><td class="lv">${r[1]}</td></tr>`).join("");
+  return `<table class="lt"><tr><th colspan="2">${l.name} — ${typeBadge(l.type,l.color)}</th></tr>
+    <tr><th>Pokémon</th><th>Nível</th></tr>${rows}</table>`;
+}
+
+function renderChapters(){
+  const root = document.getElementById("chapters");
+  root.innerHTML = "";
+  GUIDE.forEach((ch, ci)=>{
+    const steps = ch.blocks.filter(b=>b.s!==undefined);
+    const total = steps.length;
+    let done = 0;
+    ch.blocks.forEach((b,bi)=>{ if(b.s!==undefined && state[stepId(ci,bi)]) done++; });
+    const allDone = total>0 && done===total;
+    const openSaved = state[`open_${ci}`];
+
+    const chapter = document.createElement("div");
+    chapter.className = "chapter" + (openSaved?" open":"");
+    chapter.dataset.ci = ci;
+
+    let bodyHtml = "";
+    ch.blocks.forEach((b,bi)=>{
+      if(b.s!==undefined){
+        const checked = !!state[stepId(ci,bi)];
+        bodyHtml += `<div class="step ${checked?'checked':''}" data-step="${stepId(ci,bi)}">
+            <div class="check ${checked?'checked':''}"></div>
+            <div class="step-text"><div class="step-main">${b.s}</div></div>
+          </div>`;
+      } else if(b.warn!==undefined){
+        bodyHtml += `<div class="callout warn"><span class="co-tag">⚠ Alerta crucial</span>${b.warn}</div>`;
+      } else if(b.tip!==undefined){
+        bodyHtml += `<div class="callout tip"><span class="co-tag">Dica</span>${b.tip}</div>`;
+      } else if(b.hm!==undefined){
+        bodyHtml += `<div class="callout hm"><span class="co-tag">HM / Habilidade-chave</span>${b.hm}</div>`;
+      } else if(b.gym!==undefined){
+        bodyHtml += `<div class="gym-banner">🏅 ${b.gym}</div>`;
+      } else if(b.elite!==undefined){
+        bodyHtml += `<div class="gym-banner elite">★ ${b.elite}</div>`;
+      } else if(b.leader!==undefined){
+        bodyHtml += leaderTable(b.leader);
+      } else if(b.d!==undefined){
+        bodyHtml += `<details class="detail"><summary>${b.d[0]}</summary><div class="detail-content">${b.d[1]}</div></details>`;
+      }
+    });
+
+    chapter.innerHTML = `
+      <div class="chapter-head">
+        <div class="chapter-num ${allDone?'done':''}">${allDone?'✓':(ci+1)}</div>
+        <div class="chapter-titles">
+          <div class="t">Capítulo ${ci+1}</div>
+          <div class="loc">${ch.loc}</div>
+        </div>
+        <span class="chapter-count">${done}/${total}</span>
+        <span class="chev">›</span>
+      </div>
+      <div class="chapter-body">${bodyHtml}</div>`;
+    root.appendChild(chapter);
+  });
+  bindChapterEvents();
+  updateProgress();
+}
+
+function bindChapterEvents(){
+  document.querySelectorAll(".chapter-head").forEach(head=>{
+    head.addEventListener("click",()=>{
+      const ch = head.closest(".chapter");
+      ch.classList.toggle("open");
+      state[`open_${ch.dataset.ci}`] = ch.classList.contains("open");
+      save();
+    });
+  });
+  document.querySelectorAll(".step").forEach(step=>{
+    step.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      const id = step.dataset.step;
+      state[id] = !state[id];
+      step.classList.toggle("checked", state[id]);
+      step.querySelector(".check").classList.toggle("checked", state[id]);
+      save();
+      updateChapterCount(step.closest(".chapter"));
+      updateProgress();
+    });
+  });
+  // prevent detail toggles from bubbling to chapter
+  document.querySelectorAll(".detail summary").forEach(s=>{
+    s.addEventListener("click", e=> e.stopPropagation());
+  });
+}
+
+function updateChapterCount(ch){
+  const ci = parseInt(ch.dataset.ci);
+  const total = GUIDE[ci].blocks.filter(b=>b.s!==undefined).length;
+  let done=0;
+  GUIDE[ci].blocks.forEach((b,bi)=>{ if(b.s!==undefined && state[stepId(ci,bi)]) done++; });
+  ch.querySelector(".chapter-count").textContent = `${done}/${total}`;
+  const numEl = ch.querySelector(".chapter-num");
+  if(total>0 && done===total){ numEl.classList.add("done"); numEl.textContent="✓"; }
+  else { numEl.classList.remove("done"); numEl.textContent=(ci+1); }
+}
+
+function totals(){
+  let total=0, done=0;
+  GUIDE.forEach((ch,ci)=>ch.blocks.forEach((b,bi)=>{
+    if(b.s!==undefined){ total++; if(state[stepId(ci,bi)]) done++; }
+  }));
+  return {total,done};
+}
+
+function updateProgress(){
+  const {total,done} = totals();
+  const pct = total? Math.round(done/total*100):0;
+  document.getElementById("pfill").style.width = pct+"%";
+  document.getElementById("pcount").textContent = `${done} de ${total} etapas`;
+  document.getElementById("ppct").textContent = pct+"%";
+  const st = document.getElementById("settings-progress-text");
+  if(st) st.textContent = `Você concluiu ${done} de ${total} etapas (${pct}%).`;
+}
+
+/* jump to first unfinished chapter */
+document.getElementById("jumpBtn").addEventListener("click",()=>{
+  for(let ci=0; ci<GUIDE.length; ci++){
+    const total = GUIDE[ci].blocks.filter(b=>b.s!==undefined).length;
+    let done=0;
+    GUIDE[ci].blocks.forEach((b,bi)=>{ if(b.s!==undefined && state[stepId(ci,bi)]) done++; });
+    if(done<total){
+      const ch = document.querySelector(`.chapter[data-ci="${ci}"]`);
+      if(!ch.classList.contains("open")){ ch.querySelector(".chapter-head").click(); }
+      ch.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+  }
+  alert("Tudo concluído! Parabéns, treinador.");
+});
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    const v = tab.dataset.view;
+    document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+    document.getElementById("view-"+v).classList.add("active");
+    const showProg = (v==="guide");
+    document.getElementById("progressWrap").classList.toggle("hidden", !showProg);
+    const titles = {guide:["Guia HeartGold","Toque numa etapa para marcar como concluída"],
+                    ref:["Referência","Consulta rápida de insígnias, HMs e chefes"],
+                    settings:["Ajustes","Instalação e progresso"]};
+    document.getElementById("topTitle").textContent = titles[v][0];
+    document.getElementById("topSub").textContent = titles[v][1];
+    document.getElementById("topSub").classList.toggle("hidden", v!=="guide" && v!=="ref"? false:false);
+    window.scrollTo(0,0);
+  });
+});
+
+/* reset */
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("Apagar todo o progresso salvo? Isso não pode ser desfeito.")){
+    state={}; save(); renderChapters();
+    document.querySelector('.tab[data-view="guide"]').click();
+  }
+});
+
+/* init */
+document.getElementById("view-ref").innerHTML = REFERENCE;
+renderChapters();
+</script>
+</body>
+</html>
